@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-11-30",
   "summary": {
     "candidates": 127,
     "total": 20,
@@ -393,15 +393,15 @@
       "week": "up",
       "day": "up",
       "score": 95,
-      "entry": 134.42,
-      "stopLoss": 104.83,
-      "target": 223.19,
+      "entry": 134.79,
+      "stopLoss": 107.66,
+      "target": 216.18,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 7.1%"
+        "近5日涨幅 10.8%"
       ]
     }
   ]
