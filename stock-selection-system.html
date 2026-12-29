@@ -2299,6 +2299,7 @@ function renderWrChart(m, cBy){
 }
 /* ============ 版本更新日志 ============ */
 const VERSION_HISTORY = [
+  {v:"2.1.6",d:"2026-12-29",desc:"一级行业涨跌圆圈图升级：① 左右分列——左侧红色（上涨）、右侧绿色（下跌），列宽按组内圆面积占比分配（30%~70%），两组共用同一缩放比例保证圆大小可比；② 圆内新增成交额（亿元，来源东财 f6），大圆三行「行业名/涨跌幅/成交额」、中圆两行「涨跌幅/成交额」、小圆仅涨跌幅；③ 悬停浮层补成交额；④ fetch_fundflow.py 增加成交额采集并写入 heatSectors[].amt。"},
   {v:"2.1.5",d:"2026-12-29",desc:"资金动态「一级行业涨跌热力图」改版为「一级行业涨跌圆圈图（气泡图）」：① 圆面积∝涨跌幅绝对值（半径取平方根比例，设最小可见半径避免小波动消失）；② 涨红跌绿连续色阶（|涨跌幅|≥4% 封顶最深，深色底自动切白字）；③ 纯 SVG 手写、零外部依赖，贪心圆打包按半径降序紧凑排布（16个示意→920×460，80个真实东财行业→920×640，自动等比缩放居中）；④ 大圆内嵌行业名+涨跌幅、小圆仅百分比、悬停浮层显示明细、随容器宽度自适应"},
   {v:"2.1.4",d:"2026-12-23",desc:"新增「每月交割日窗口提示」风控日历规则（仅提示，不参与评分/不改信号）：以股指期货交割日（每月第三个周五，中金所 IF/IH/IC/IM）+ ETF/股指期权到期日（每月第四个周三）双口径计算，遇交易所休市顺延至下一交易日，提示窗口为前2至后1个交易日；前端「选股评分规则」页新增规则说明卡、「风控看板」新增实时状态卡（含窗口命中/位置/下次交割日与提示文案）；每日盘后简报链路接入 delivery_calendar.py，窗口内自动向「风险提示」章节插入提示条目（内置2026上交所官方休市表与2027国务院放假推导表，前后端口径一致）"},
   {v:"2.1.3",d:"2026-09-22",desc:"数据源全面切换 baostock 本地库(前复权): ① 回测默认源由腾讯qfq旧宇宙改为本地库导出长历史(data/universe_klines_ext.json, 1408支/2022起约1144根/支, 已至最新交易日); ② 回测窗口由 2023-08-28 放开到 2022-01-01——此前被 index_sh.json 仅覆盖440根锁死, G4相对强度门对指数缺失日静默剔除信号(07-23后双创信号曾被全部丢弃, 该指数文件已重建为1144根); ③ 盘后选股保持「本地库优先→腾讯兜底」, 每日1270次逐只HTTP降至约0; ④ 清理废数据: 停更于08-05的腾讯qfq旧宇宙(39MB)及其刷新副本、临时对比回测输出。注: 腾讯qfq为逐日链式复权, 非除权日收益率实测75.7%偏离>0.01%(最大2.1%), baostock前复权偏离为0.000000%"},
@@ -2440,16 +2441,16 @@ const FF_DATA = {
   ],
   fundThread:'今日大盘震荡走高，<b>资金主攻方向聚焦科技成长与新能源链</b>：电力设备、电子、汽车三行业领涨，半导体设备与新能源车龙头获主力大幅净流入；医药创新同步走强。北向资金全天净买入逾 60 亿元，连续第 3 日加仓，风格上成长显著占优。',
 
-  /* 模块二：申万一级行业涨跌（16 个） */
+  /* 模块二：申万一级行业涨跌（16 个；amt=成交额，亿元） */
   heatSectors:[
-    {name:'电力设备', pct:+3.12}, {name:'电子',     pct:+2.45},
-    {name:'汽车',     pct:+2.18}, {name:'计算机',   pct:+1.86},
-    {name:'通信',     pct:+1.54}, {name:'医药生物', pct:+1.32},
-    {name:'国防军工', pct:+0.98}, {name:'机械设备', pct:+0.75},
-    {name:'食品饮料', pct:-0.23}, {name:'银行',     pct:-0.41},
-    {name:'非银金融', pct:-0.67}, {name:'房地产',   pct:-0.89},
-    {name:'建筑装饰', pct:-1.14}, {name:'公用事业', pct:-1.35},
-    {name:'煤炭',     pct:-1.82}, {name:'石油石化', pct:-2.05}
+    {name:'电力设备', pct:+3.12, amt:856.4}, {name:'电子',     pct:+2.45, amt:2231.0},
+    {name:'汽车',     pct:+2.18, amt:512.3}, {name:'计算机',   pct:+1.86, amt:734.5},
+    {name:'通信',     pct:+1.54, amt:402.1}, {name:'医药生物', pct:+1.32, amt:611.8},
+    {name:'国防军工', pct:+0.98, amt:188.2}, {name:'机械设备', pct:+0.75, amt:1066.0},
+    {name:'食品饮料', pct:-0.23, amt:301.4}, {name:'银行',     pct:-0.41, amt:142.3},
+    {name:'非银金融', pct:-0.67, amt:410.7}, {name:'房地产',   pct:-0.89, amt:268.9},
+    {name:'建筑装饰', pct:-1.14, amt:199.5}, {name:'公用事业', pct:-1.35, amt:210.1},
+    {name:'煤炭',     pct:-1.82, amt:142.8}, {name:'石油石化', pct:-2.05, amt:98.3}
   ],
 
   /* 模块三：主力资金行业净流入（亿元，正值流入 / 负值流出） */
@@ -2539,8 +2540,9 @@ function bubbleColor(pct){
   if(pct>=0) return {fill:mixHex('#fecaca','#b91c1c',t), fg:t>0.55?'#ffffff':'#7f1d1d'};
   return {fill:mixHex('#bbf7d0','#15803d',t), fg:t>0.55?'#ffffff':'#14532d'};
 }
-/* 贪心圆打包：按半径降序，逐圆在已放圆的切点候选位中选离簇心最近的不重叠位置 */
-function layoutBubbles(items, W, H, pad, gap){
+/* 贪心圆打包（不缩放）：按半径降序，逐圆在已放圆的切点候选位中选离簇心最近的不重叠位置；
+   返回未缩放坐标 + 包围盒，由调用方统一缩放（两组共用同一 scale 以保证圆大小可比） */
+function packBubbles(items, gap){
   const placed=[];
   const angles=[]; for(let a=0;a<360;a+=15) angles.push(a*Math.PI/180);
   for(let i=0;i<items.length;i++){
@@ -2569,46 +2571,100 @@ function layoutBubbles(items, W, H, pad, gap){
   }
   let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
   for(const p of placed){minX=Math.min(minX,p.x-p.r);minY=Math.min(minY,p.y-p.r);maxX=Math.max(maxX,p.x+p.r);maxY=Math.max(maxY,p.y+p.r);}
-  const bw=maxX-minX||1, bh=maxY-minY||1;
-  const sc=Math.min((W-pad*2)/bw,(H-pad*2)/bh);
-  const ox=pad+(W-pad*2-bw*sc)/2-minX*sc, oy=pad+(H-pad*2-bh*sc)/2-minY*sc;
-  return placed.map(p=>({name:p.name,pct:p.pct,x:p.x*sc+ox,y:p.y*sc+oy,r:p.r*sc}));
+  return {pts:placed,minX:minX,minY:minY,bw:(maxX-minX)||1,bh:(maxY-minY)||1};
+}
+function fmtYi(v){ return (v>=100?v.toFixed(0):v.toFixed(1))+'亿'; }
+/* 圆内文字：大圆 行业名/涨跌幅/成交额，中圆 涨跌幅/成交额，小圆仅涨跌幅 */
+function bubbleLabel(p){
+  const c=bubbleColor(p.pct);
+  const lines=[];
+  const hasAmt=(typeof p.amt==='number'&&isFinite(p.amt));
+  if(p.r>=34){
+    const nf=Math.max(9,Math.min(15,p.r*0.235));
+    let nm=p.name;
+    const maxChars=Math.max(2,Math.floor((p.r*2*0.78)/nf));
+    if(nm.length>maxChars) nm=nm.slice(0,maxChars-1)+'…';
+    lines.push({t:nm,s:nf,w:700});
+    lines.push({t:fmtPct(p.pct),s:Math.max(9.5,Math.min(15,p.r*0.265)),w:700});
+    if(hasAmt) lines.push({t:fmtYi(p.amt),s:Math.max(8,Math.min(12.5,p.r*0.20)),w:600});
+  }else if(p.r>=22){
+    lines.push({t:fmtPct(p.pct),s:Math.max(9,Math.min(13.5,p.r*0.30)),w:700});
+    if(hasAmt) lines.push({t:fmtYi(p.amt),s:Math.max(7.5,Math.min(11,p.r*0.225)),w:600});
+  }else if(p.r>=17){
+    lines.push({t:fmtPct(p.pct),s:Math.max(8.5,Math.min(12,p.r*0.30)),w:700});
+  }
+  if(!lines.length) return '';
+  const adv=lines.map(l=>l.s*1.16);
+  const totalH=adv.reduce((a,b)=>a+b,0);
+  let y=p.y-totalH/2, out='';
+  for(let i=0;i<lines.length;i++){
+    out+='<text x="'+p.x.toFixed(1)+'" y="'+(y+lines[i].s*0.82).toFixed(1)+'" text-anchor="middle" font-size="'+lines[i].s.toFixed(1)+'" font-weight="'+lines[i].w+'" fill="'+c.fg+'">'+escAttr(lines[i].t)+'</text>';
+    y+=adv[i];
+  }
+  return out;
 }
 function renderHeatGrid(){
   const box=document.getElementById('heatGrid');
   if(!box) return;
   const secs=(FF_DATA.heatSectors||[]).filter(s=>s&&typeof s.pct==='number'&&isFinite(s.pct));
   const sub=document.getElementById('heatSub');
-  if(sub) sub.textContent='行业板块 · 共 '+secs.length+' 个 · 圆面积∝涨跌幅绝对值 · 红涨绿跌 · 悬停看详情';
+  if(sub) sub.textContent='行业板块 · 共 '+secs.length+' 个 · 左红(涨) 右绿(跌) · 圆面积∝|涨跌幅| · 悬停看详情';
   if(!secs.length){ box.innerHTML='<div class="empty">暂无行业涨跌数据</div>'; return; }
   const N=secs.length;
-  const W=920, H=N>48?640:(N>20?540:460), pad=14, gap=N>48?4:6;
+  const W=1000, H=N>48?760:(N>20?620:520), pad=14, gap=N>48?4:6, topBand=26, colGap=24;
   const maxAbs=Math.max(...secs.map(s=>Math.abs(s.pct)),0.01);
   const Rmin=13, Rmax=N>48?52:64;
-  const items=secs.map(s=>({name:s.name,pct:s.pct,r:Rmin+(Rmax-Rmin)*Math.sqrt(Math.abs(s.pct)/maxAbs)}));
+  const items=secs.map(s=>({name:s.name,pct:s.pct,amt:(typeof s.amt==='number'&&isFinite(s.amt))?s.amt:null,r:Rmin+(Rmax-Rmin)*Math.sqrt(Math.abs(s.pct)/maxAbs)}));
   items.sort((a,b)=>b.r-a.r||b.pct-a.pct);
-  const total=items.reduce((a,it)=>a+Math.PI*it.r*it.r,0), capArea=0.55*W*H;
+  const total=items.reduce((a,it)=>a+Math.PI*it.r*it.r,0), capArea=0.50*W*(H-topBand);
   if(total>capArea){ const k=Math.sqrt(capArea/total); items.forEach(it=>{it.r*=k;}); }
-  const pts=layoutBubbles(items,W,H,pad,gap);
+  const up=items.filter(it=>it.pct>=0), dn=items.filter(it=>it.pct<0);
+  const areaH=H-topBand-pad;
+  const areaOf=g=>g.reduce((a,it)=>a+Math.PI*it.r*it.r,0);
+  let pts=[], dividerX=null, xLeft=pad, xRight=pad, colUp=W-pad*2;
+  if(up.length&&dn.length){
+    const aU=areaOf(up), aD=areaOf(dn);
+    const usable=W-pad*2-colGap;
+    const frac=Math.max(0.30,Math.min(0.70,aU/(aU+aD)));
+    colUp=usable*frac;
+    const colDn=usable-colUp;
+    const pu=packBubbles(up,gap), pd=packBubbles(dn,gap);
+    const sc=Math.min(colUp/pu.bw, areaH/pu.bh, colDn/pd.bw, areaH/pd.bh);
+    const mk=(pk,x0,cw)=>pk.pts.map(p=>({
+      name:p.name,pct:p.pct,amt:p.amt,
+      x:x0+(cw-pk.bw*sc)/2+(p.x-pk.minX)*sc,
+      y:topBand+pad+(areaH-pk.bh*sc)/2+(p.y-pk.minY)*sc,
+      r:p.r*sc
+    }));
+    xLeft=pad; xRight=pad+colUp+colGap;
+    dividerX=pad+colUp+colGap/2;
+    pts=mk(pu,xLeft,colUp).concat(mk(pd,xRight,colDn));
+  }else{
+    const pk=packBubbles(items,gap);
+    const sc=Math.min((W-pad*2)/pk.bw, areaH/pk.bh);
+    pts=pk.pts.map(p=>({
+      name:p.name,pct:p.pct,amt:p.amt,
+      x:pad+(W-pad*2-pk.bw*sc)/2+(p.x-pk.minX)*sc,
+      y:topBand+pad+(areaH-pk.bh*sc)/2+(p.y-pk.minY)*sc,
+      r:p.r*sc
+    }));
+  }
   let svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="行业涨跌圆圈图">';
+  if(dividerX!=null){
+    svg+='<line x1="'+dividerX.toFixed(1)+'" y1="'+(topBand-8)+'" x2="'+dividerX.toFixed(1)+'" y2="'+(H-10)+'" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="5 6"/>'+
+      '<text x="'+pad+'" y="17" font-size="13" font-weight="700" fill="#dc2626">▲ 上涨 '+up.length+' 个</text>'+
+      '<text x="'+(W-pad)+'" y="17" text-anchor="end" font-size="13" font-weight="700" fill="#16a34a">下跌 '+dn.length+' 个 ▼</text>';
+  }else if(up.length){
+    svg+='<text x="'+pad+'" y="17" font-size="13" font-weight="700" fill="#dc2626">▲ 上涨 '+up.length+' 个</text>';
+  }else{
+    svg+='<text x="'+pad+'" y="17" font-size="13" font-weight="700" fill="#16a34a">下跌 '+dn.length+' 个 ▼</text>';
+  }
   for(const p of pts){
     const c=bubbleColor(p.pct);
-    svg+='<g class="bub" data-name="'+escAttr(p.name)+'" data-pct="'+p.pct+'">'+
-      '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="'+c.fill+'"/>';
-    if(p.r>=17){
-      const fpct=Math.max(8.5,Math.min(14,p.r*0.26));
-      const fname=Math.max(9,Math.min(15,p.r*0.30));
-      if(p.r>=24){
-        const maxChars=Math.max(1,Math.floor((p.r*2*0.84)/fname));
-        let nm=p.name;
-        if(nm.length>maxChars&&maxChars>=2) nm=nm.slice(0,maxChars-1)+'…';
-        svg+='<text x="'+p.x.toFixed(1)+'" y="'+(p.y-fpct*0.35).toFixed(1)+'" text-anchor="middle" font-size="'+fname.toFixed(1)+'" font-weight="700" fill="'+c.fg+'">'+escAttr(nm)+'</text>'+
-             '<text x="'+p.x.toFixed(1)+'" y="'+(p.y+fpct*1.15).toFixed(1)+'" text-anchor="middle" font-size="'+fpct.toFixed(1)+'" font-weight="700" fill="'+c.fg+'">'+fmtPct(p.pct)+'</text>';
-      }else{
-        svg+='<text x="'+p.x.toFixed(1)+'" y="'+(p.y+fpct*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fpct.toFixed(1)+'" font-weight="700" fill="'+c.fg+'">'+fmtPct(p.pct)+'</text>';
-      }
-    }
-    svg+='</g>';
+    svg+='<g class="bub" data-name="'+escAttr(p.name)+'" data-pct="'+p.pct+'" data-amt="'+(p.amt==null?'':p.amt)+'">'+
+      '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="'+c.fill+'"/>'+
+      bubbleLabel(p)+
+    '</g>';
   }
   svg+='</svg><div class="bubble-tip" id="bubbleTip"></div>';
   box.innerHTML=svg;
@@ -2618,7 +2674,8 @@ function renderHeatGrid(){
       const tip=document.getElementById('bubbleTip'); if(!tip) return;
       const g=e.target&&e.target.closest?e.target.closest('.bub'):null;
       if(!g){ tip.style.display='none'; return; }
-      tip.textContent=g.dataset.name+'：'+fmtPct(parseFloat(g.dataset.pct));
+      const amt=g.dataset.amt;
+      tip.textContent=g.dataset.name+'：'+fmtPct(parseFloat(g.dataset.pct))+(amt?' · 成交 '+fmtYi(parseFloat(amt)):'');
       const r=box.getBoundingClientRect();
       tip.style.display='block';
       tip.style.left=Math.max(4,Math.min(r.width-tip.offsetWidth-8,e.clientX-r.left+12))+'px';
@@ -2805,10 +2862,10 @@ async function refreshFundFlowLive(){
 
   /* 2) 行业热力 + 主力净流入（东财行业板块 m:90 t:2） */
   try {
-    const em = await fetchEM('https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fs=m%3A90%2Bt%3A2&fields=f12,f14,f3,f62,f184');
+    const em = await fetchEM('https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fs=m%3A90%2Bt%3A2&fields=f12,f14,f3,f6,f62,f184');
     const list = (em && em.data && em.data.diff) || [];
     if (list.length) {
-      FF_DATA.heatSectors = list.map(x => ({ name: x.f14, pct: parseFloat(x.f3) || 0 }));
+      FF_DATA.heatSectors = list.map(x => ({ name: x.f14, pct: parseFloat(x.f3) || 0, amt: (parseFloat(x.f6) || 0) / 1e8 }));
       const flows = list.map(x => {
         const net = (parseFloat(x.f62) || 0) / 1e8;            // 主力净流入（元→亿）
         const ratio = Math.abs(parseFloat(x.f184) || 0) / 100; // 主力净占比（%）

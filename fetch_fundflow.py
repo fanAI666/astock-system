@@ -66,7 +66,7 @@ for sec, _ in STYLE:
 # ---------- 申万/东财行业板块（涨跌幅 + 主力净流入/流入/流出）----------
 sectors = []
 try:
-    d = json.loads(get('https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=80&po=1&np=1&fltt=2&invt=2&fs=m:90+t:2&fields=f12,f14,f3,f62,f66,f72,f184'))
+    d = json.loads(get('https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=80&po=1&np=1&fltt=2&invt=2&fs=m:90+t:2&fields=f12,f14,f3,f6,f62,f66,f72,f184'))
     for it in d.get('data', {}).get('diff', []):
         net = float(it.get('f62') or 0) / 1e8            # 主力净流入（亿元）
         inflow = float(it.get('f66') or 0) / 1e8          # 主力流入（亿元）
@@ -77,6 +77,7 @@ try:
         sectors.append({
             'name': it.get('f14'),
             'pct': round(float(it.get('f3') or 0), 2),
+            'amt': round(float(it.get('f6') or 0) / 1e8, 1),  # 成交额（亿元，f6=成交额(元)）
             'net': round(net, 1),
             'inflow': round(inflow, 1),
             'outflow': round(outflow, 1),
@@ -139,7 +140,7 @@ out = {
     'source': '腾讯行情(指数/风格) + 东方财富(行业主力净流入/北向)，盘后抓取',
     'indices': indices,
     'fundThread': fundThread,
-    'heatSectors': [{'name': s['name'], 'pct': s['pct']} for s in sectors],
+    'heatSectors': [{'name': s['name'], 'pct': s['pct'], 'amt': s['amt']} for s in sectors],
     'fundFlow': [
         {'sector': s['name'], 'net': s['net'], 'inflow': s['inflow'], 'outflow': s['outflow']}
         for s in sorted(sectors, key=lambda x: -x['net'])[:12]
