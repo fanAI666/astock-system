@@ -316,14 +316,14 @@
 .up{color:#dc2626}.dn{color:#16a34a}
 .thread{margin-top:14px;padding:12px 16px;background:linear-gradient(135deg,#fefce8,#fef9c3);border-left:3px solid #ca8a04;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.7;color:#854d0e}
 .thread b{color:#a16207}
-/* 模块二：热力网格 */
-.heat{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.hc{position:relative;padding:14px 8px 12px;text-align:center;border-radius:10px;cursor:default;transition:.18s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px}
-.hc:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.13)}
-.hc .hn{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
-.hc .hv{font-size:14px;font-weight:700;margin-top:4px}
-.hc .tip{display:none;position:absolute;z-index:40;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);background:#1e293b;color:#e2e8f0;padding:8px 14px;border-radius:9px;font-size:12.5px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.28)}
-.hc:hover .tip{display:block}
+/* 模块二：行业涨跌圆圈图（气泡图：圆面积∝|涨跌幅|，红涨绿跌） */
+.bubble-wrap{position:relative}
+.bubble-wrap svg{display:block;width:100%;height:auto}
+.bubble-wrap .bub{cursor:default}
+.bubble-wrap .bub circle{transition:opacity .15s,stroke-width .15s}
+.bubble-wrap .bub:hover circle{stroke:var(--ink);stroke-width:2.5;opacity:.92}
+.bubble-wrap text{pointer-events:none;user-select:none;font-family:"PingFang SC","Microsoft YaHei",-apple-system,Segoe UI,Roboto,sans-serif}
+.bubble-tip{display:none;position:absolute;z-index:40;background:#1e293b;color:#e2e8f0;padding:8px 12px;border-radius:8px;font-size:12.5px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.28)}
 /* 模块三：双向条形 */
 .blist{display:flex;flex-direction:column;gap:9px}
 .brow{display:flex;align-items:center;gap:9px;height:30px}
@@ -366,7 +366,6 @@
 .ritem .rt{font-size:14px;font-weight:700;margin-bottom:5px}
 .ritem .rr{font-size:12.5px;color:#475569;line-height:1.65}
 @media(max-width:760px){
-  .heat{grid-template-columns:repeat(3,1fr)}
   .sgrid{grid-template-columns:repeat(2,1fr)}
   .blab{width:62px;font-size:11.5px}
   .bamt{width:62px}
@@ -500,6 +499,16 @@
     </div>
 
     <div class="card">
+      <h2><span class="dot"></span>每月交割日窗口提示（风控日历规则）</h2>
+      <p class="hint">双口径日历 · 仅提示不干预评分与信号 · 与每日盘后简报同步</p>
+      <div class="grid g2">
+        <div class="stat"><div class="k">股指期货交割日</div><div class="v" style="font-size:16px">每月第三个星期五</div><div style="font-size:12px;color:var(--sub)">中金所 IF / IH / IC / IM 当月合约到期</div></div>
+        <div class="stat"><div class="k">ETF / 股指期权到期日</div><div class="v" style="font-size:16px">每月第四个星期三</div><div style="font-size:12px;color:var(--sub)">50ETF / 300ETF / 500ETF / 创业板ETF 期权</div></div>
+      </div>
+      <div class="note" style="margin-top:12px">遇交易所休市顺延至下一交易日；<b>提示窗口 = 交割/到期日前 2 个交易日至后 1 个交易日（含两端）</b>。窗口内集中到期与移仓换月，尾盘波动、期现基差及成分股成交可能放大；本规则<b>仅作风险提示</b>，不参与 6 维打分、不改达标阈值、不屏蔽信号，建议控制仓位、严格止损、避免临近交割追高。实时状态见「风控看板」。</div>
+    </div>
+
+    <div class="card">
       <h2><span class="dot"></span>每周交易节奏</h2>
       <div class="grid g3">
         <div class="stat"><div class="k">计划交易次数</div><div class="v">3 – 5 <small>笔/周</small></div></div>
@@ -525,10 +534,10 @@
       <div class="thread" id="fundThread"></div>
     </div>
 
-    <!-- 模块二：16 个一级行业涨跌热力网格 -->
+    <!-- 模块二：一级行业涨跌圆圈图（气泡图） -->
     <div class="ff-sec">
-      <h3 class="ff-t"><span class="e">🔥</span> 一级行业涨跌热力图 <span class="sub">申万一级 · 共 16 个 · 悬停看详情</span></h3>
-      <div class="heat" id="heatGrid"></div>
+      <h3 class="ff-t"><span class="e">🫧</span> 一级行业涨跌圆圈图 <span class="sub" id="heatSub">圆面积∝涨跌幅绝对值 · 红涨绿跌 · 悬停看详情</span></h3>
+      <div class="bubble-wrap" id="heatGrid"></div>
     </div>
 
     <!-- 模块三：主力资金行业净流入排行 -->
@@ -803,6 +812,11 @@
       <p class="hint">实时监控：本周交易次数是否在 3–5 笔、实际胜率 vs 70%、累计权益与平均盈亏比。</p>
       <div class="grid g4" id="dashStats"></div>
       <div class="note" id="dashHint"></div>
+    </div>
+    <div class="card">
+      <h2><span class="dot"></span>每月交割日窗口提示</h2>
+      <p class="hint">股指期货交割日（第三个周五）+ ETF/股指期权到期日（第四个周三），前 2 至后 1 个交易日仅提示，不改评分与信号。</p>
+      <div id="deliveryBox"></div>
     </div>
     <div class="card">
       <h2><span class="dot"></span>权益曲线（累计收益）</h2>
@@ -1522,6 +1536,73 @@ function renderTrades(){
   </tbody></table>`;
 }
 
+/* ============ 每月交割日窗口提示（与 delivery_calendar.py 同口径） ============ */
+// 工作日休市日；2026 为上交所官方公告（上证公告〔2025〕45号），2027 按国务院放假通知推导
+const DELIVERY_HOLIDAYS = new Set([
+  "2026-01-01","2026-01-02",
+  "2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-23",
+  "2026-04-06","2026-05-01","2026-05-04","2026-05-05","2026-06-19","2026-09-25",
+  "2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07",
+  "2027-01-01",
+  "2027-02-05","2027-02-08","2027-02-09","2027-02-10","2027-02-11","2027-02-12",
+  "2027-04-05","2027-05-03","2027-05-04","2027-05-05","2027-06-09","2027-09-15",
+  "2027-10-01","2027-10-04","2027-10-05","2027-10-06","2027-10-07"
+]);
+const DELIVERY_WB = 2, DELIVERY_WA = 1;
+function dKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function isTradeDay(d){return d.getDay()>0&&d.getDay()<6&&!DELIVERY_HOLIDAYS.has(dKey(d));}
+function nextTradeDay(d){const x=new Date(d);while(!isTradeDay(x))x.setDate(x.getDate()+1);return x;}
+function prevTradeDay(d){const x=new Date(d);while(!isTradeDay(x))x.setDate(x.getDate()-1);return x;}
+function shiftTradeDays(d,n){const x=new Date(d),step=n>0?1:-1;for(let i=0;i<Math.abs(n);i++){x.setDate(x.getDate()+step);const y=step>0?nextTradeDay(x):prevTradeDay(x);x.setTime(y.getTime());}return x;}
+function nthWeekday(y,m,wd,n){const f=new Date(y,m-1,1);return new Date(y,m-1,1+((wd-f.getDay())%7+7)%7+7*(n-1));}
+function monthDeliveries(y,m){
+  return [
+    {key:"futures",label:"股指期货交割日",nominal:nthWeekday(y,m,5,3)},
+    {key:"options",label:"ETF/股指期权到期日",nominal:nthWeekday(y,m,3,4)}
+  ].map(o=>{const a=nextTradeDay(o.nominal);return Object.assign({},o,{
+    date:a, postponed:dKey(a)!==dKey(o.nominal),
+    start:shiftTradeDays(a,-DELIVERY_WB), end:shiftTradeDays(a,DELIVERY_WA)});});
+}
+function deliveryStatus(ref){
+  const base=isTradeDay(ref)?new Date(ref):prevTradeDay(ref);
+  const bk=dKey(base), hits=[], up=[];
+  const months=[[base.getFullYear(),base.getMonth()+1],
+    base.getMonth()===11?[base.getFullYear()+1,1]:[base.getFullYear(),base.getMonth()+2],
+    base.getMonth()===0?[base.getFullYear()-1,12]:[base.getFullYear(),base.getMonth()]];
+  for(const [y,m] of months){
+    for(const it of monthDeliveries(y,m)){
+      if(dKey(it.start)<=bk&&bk<=dKey(it.end)){
+        const step=bk<dKey(it.date)?1:-1; let n=0,cur=new Date(base);
+        while(dKey(cur)!==dKey(it.date)&&n<10){cur=shiftTradeDays(cur,step);n++;}
+        const pos=bk===dKey(it.date)?"交割/到期当日":"交割/到期"+(step>0?"前":"后")+" "+n+" 个交易日";
+        hits.push(Object.assign({},it,{offset:step>0?-n:n,position:pos}));
+      }
+      if(dKey(it.date)>=bk) up.push(it);
+    }
+  }
+  hits.sort((a,b)=>dKey(a.date).localeCompare(dKey(b.date))||a.key.localeCompare(b.key));
+  up.sort((a,b)=>dKey(a.date).localeCompare(dKey(b.date)));
+  return {base:bk,inWindow:hits.length>0,hits:hits,upcoming:up.slice(0,2)};
+}
+function renderDeliveryCard(){
+  const box=document.getElementById("deliveryBox"); if(!box) return "";
+  const r=deliveryStatus(new Date());
+  let html="",hint="";
+  if(r.inWindow){
+    html+='<div style="margin-bottom:10px"><span class="pill warn">⚠ 处于交割日提示窗口（基准 '+r.base+'）</span></div>';
+    html+='<div style="font-size:12.5px;line-height:1.9">'+r.hits.map(h=>
+      '• <b>'+h.label+'</b> '+dKey(h.date)+'（'+h.position+'，窗口 '+dKey(h.start).slice(5)+'～'+dKey(h.end).slice(5)+(h.postponed?'，遇休市顺延':'')+'）').join('<br>')+'</div>';
+    html+='<div class="note" style="margin-top:10px">集中到期与移仓换月期间，尾盘波动、期现基差及成分股成交可能放大；仅作风险提示，不改动选股评分与信号，建议控制仓位、严格止损、避免临近交割追高。</div>';
+    hint="⚠ 今日处于每月交割日提示窗口（"+r.hits.map(h=>h.label+" "+dKey(h.date)).join("；")+"），仅提示、不改评分与信号，注意波动与仓位控制。";
+  }else{
+    html+='<div style="margin-bottom:10px"><span class="pill ok">✅ 当前不在交割日提示窗口（基准 '+r.base+'）</span></div>';
+    html+='<div style="font-size:12.5px;color:var(--sub)">'+(r.upcoming.length?
+      r.upcoming.map(u=>'• 下一'+u.label+'：<b>'+dKey(u.date)+'</b>（窗口 '+dKey(u.start).slice(5)+'～'+dKey(u.end).slice(5)+'）').join('<br>'):'日历数据待补全')+'</div>';
+  }
+  box.innerHTML=html;
+  return hint;
+}
+
 /* ============ 风控看板 ============ */
 function thisWeekKey(){
   const d=new Date(); return d.getFullYear()+"-W"+isoWeek(d);
@@ -1557,6 +1638,8 @@ function renderDash(){
   else if(wkTrades.length===0) hint+=" 新的一周，等待高综合强度（≥"+cfg.win+"）信号出现再出手。";
   else if(wkTrades.length<3) hint+=" 本周节奏偏慢，可在达标候选中择优补充，但勿为凑数降低标准。";
   else hint+=" 节奏良好，保持纪律。";
+  const deliveryHint=renderDeliveryCard();
+  if(deliveryHint) hint+=" "+deliveryHint;
   document.getElementById("dashHint").textContent=hint;
 
   drawEquity(); drawWin();
@@ -2216,6 +2299,8 @@ function renderWrChart(m, cBy){
 }
 /* ============ 版本更新日志 ============ */
 const VERSION_HISTORY = [
+  {v:"2.1.5",d:"2026-12-29",desc:"资金动态「一级行业涨跌热力图」改版为「一级行业涨跌圆圈图（气泡图）」：① 圆面积∝涨跌幅绝对值（半径取平方根比例，设最小可见半径避免小波动消失）；② 涨红跌绿连续色阶（|涨跌幅|≥4% 封顶最深，深色底自动切白字）；③ 纯 SVG 手写、零外部依赖，贪心圆打包按半径降序紧凑排布（16个示意→920×460，80个真实东财行业→920×640，自动等比缩放居中）；④ 大圆内嵌行业名+涨跌幅、小圆仅百分比、悬停浮层显示明细、随容器宽度自适应"},
+  {v:"2.1.4",d:"2026-12-23",desc:"新增「每月交割日窗口提示」风控日历规则（仅提示，不参与评分/不改信号）：以股指期货交割日（每月第三个周五，中金所 IF/IH/IC/IM）+ ETF/股指期权到期日（每月第四个周三）双口径计算，遇交易所休市顺延至下一交易日，提示窗口为前2至后1个交易日；前端「选股评分规则」页新增规则说明卡、「风控看板」新增实时状态卡（含窗口命中/位置/下次交割日与提示文案）；每日盘后简报链路接入 delivery_calendar.py，窗口内自动向「风险提示」章节插入提示条目（内置2026上交所官方休市表与2027国务院放假推导表，前后端口径一致）"},
   {v:"2.1.3",d:"2026-09-22",desc:"数据源全面切换 baostock 本地库(前复权): ① 回测默认源由腾讯qfq旧宇宙改为本地库导出长历史(data/universe_klines_ext.json, 1408支/2022起约1144根/支, 已至最新交易日); ② 回测窗口由 2023-08-28 放开到 2022-01-01——此前被 index_sh.json 仅覆盖440根锁死, G4相对强度门对指数缺失日静默剔除信号(07-23后双创信号曾被全部丢弃, 该指数文件已重建为1144根); ③ 盘后选股保持「本地库优先→腾讯兜底」, 每日1270次逐只HTTP降至约0; ④ 清理废数据: 停更于08-05的腾讯qfq旧宇宙(39MB)及其刷新副本、临时对比回测输出。注: 腾讯qfq为逐日链式复权, 非除权日收益率实测75.7%偏离>0.01%(最大2.1%), baostock前复权偏离为0.000000%"},
   {v:"2.1.2",d:"2026-09-20",desc:"引入开源 Sequoia-X (sngyai/Sequoia-X, MIT) 作为第4信号源: baostock 全市场日K入库本地SQLite(免费无限流, 备份数据基建), 7策略(海龟突破/均线放量/高窄旗形/涨停洗盘/跌停反包/RPS突破/定增观察)盘后导出 sequoia_signals.json; 评分历史 importToday 并入第4源, 徽章「Sequoia」, 按(src,名称)去重仅入历史视图; 该源为纯技术面动量/突破范式, 定位观察源不构成新edge"},
   {v:"2.1.1",d:"2026-09-04",desc:"修复+增强「选股评分/选股历史」: ① 15:40收盘选股自动化移除已停用的tdx-connector硬依赖(改走已连接的westock-mcp+腾讯公开端点), 解除因连接器断开导致的盘后定稿硬终止(此前import_final.json冻结于09-01致评分历史停滞); ② 评分历史覆盖三模块——importToday 并入主板(import_final)+双创(chuang_signals)+三周期(sanqizhou_report) 三源, 外部模块按(src,名称)去重、仅入历史视图(排名/交易候选区排除), 新增双创/三周期徽章样式"},
@@ -2420,16 +2505,7 @@ const FF_DATA = {
 };
 
 /* ============ 渲染函数 ============ */
-/* A股惯例：涨红(#dc2626)跌绿(#16a34a)，深浅 7 档反映强度 */
-function heatColor(pct){
-  if(pct>=3)   return {bg:'#dc2626', fg:'#ffffff'};
-  if(pct>=2)   return {bg:'#ef4444', fg:'#ffffff'};
-  if(pct>=1)   return {bg:'#fca5a5', fg:'#7f1d1d'};
-  if(pct>=0)   return {bg:'#fee2e2', fg:'#991b1b'};
-  if(pct>=-1)  return {bg:'#dcfce7', fg:'#166534'};
-  if(pct>=-2)  return {bg:'#86efac', fg:'#14532d'};
-  return {bg:'#16a34a', fg:'#ffffff'};
-}
+/* A股惯例：涨红跌绿（圆圈图色阶见 bubbleColor） */
 function pctCls(v){ return v>=0?'up':'dn'; }
 function fmtPct(v){ return (v>=0?'+':'')+v.toFixed(2)+'%'; }
 function fmtAmt(a){ return (a>=0?'+':'')+a.toFixed(1); }
@@ -2450,16 +2526,106 @@ function renderIndices(){
   document.getElementById('ffTime').textContent = up ? ('数据时间 '+up) : '（示意数据）';
 }
 
-/* 模块二：行业热力网格 */
+/* 模块二：行业涨跌圆圈图（圆面积∝|涨跌幅|，红涨绿跌） */
+function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function mixHex(a,b,t){
+  const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
+  const pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  const p=pa.map((v,i)=>Math.round(v+(pb[i]-v)*t));
+  return '#'+p.map(v=>('0'+v.toString(16)).slice(-2)).join('');
+}
+function bubbleColor(pct){
+  const t=Math.max(0,Math.min(1,Math.abs(pct)/4));   // |涨跌幅|≥4% 封顶最深
+  if(pct>=0) return {fill:mixHex('#fecaca','#b91c1c',t), fg:t>0.55?'#ffffff':'#7f1d1d'};
+  return {fill:mixHex('#bbf7d0','#15803d',t), fg:t>0.55?'#ffffff':'#14532d'};
+}
+/* 贪心圆打包：按半径降序，逐圆在已放圆的切点候选位中选离簇心最近的不重叠位置 */
+function layoutBubbles(items, W, H, pad, gap){
+  const placed=[];
+  const angles=[]; for(let a=0;a<360;a+=15) angles.push(a*Math.PI/180);
+  for(let i=0;i<items.length;i++){
+    const it=items[i], r=it.r;
+    if(i===0){ placed.push(Object.assign({},it,{x:0,y:0})); continue; }
+    let best=null;
+    for(const p of placed){
+      const dist=p.r+r+gap;
+      for(const a of angles){
+        const x=p.x+dist*Math.cos(a), y=p.y+dist*Math.sin(a);
+        let ok=true;
+        for(const q of placed){
+          if(Math.hypot(x-q.x,y-q.y) < q.r+r+gap-0.02){ ok=false; break; }
+        }
+        if(ok){
+          const score=Math.hypot(x,y)+r*0.35;
+          if(!best||score<best.score) best={x:x,y:y,score:score};
+        }
+      }
+    }
+    if(!best){
+      let mx=-Infinity; for(const p of placed) mx=Math.max(mx,p.x+p.r);
+      best={x:mx+r+gap,y:0};
+    }
+    placed.push(Object.assign({},it,{x:best.x,y:best.y}));
+  }
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(const p of placed){minX=Math.min(minX,p.x-p.r);minY=Math.min(minY,p.y-p.r);maxX=Math.max(maxX,p.x+p.r);maxY=Math.max(maxY,p.y+p.r);}
+  const bw=maxX-minX||1, bh=maxY-minY||1;
+  const sc=Math.min((W-pad*2)/bw,(H-pad*2)/bh);
+  const ox=pad+(W-pad*2-bw*sc)/2-minX*sc, oy=pad+(H-pad*2-bh*sc)/2-minY*sc;
+  return placed.map(p=>({name:p.name,pct:p.pct,x:p.x*sc+ox,y:p.y*sc+oy,r:p.r*sc}));
+}
 function renderHeatGrid(){
-  document.getElementById('heatGrid').innerHTML = FF_DATA.heatSectors.map(s=>{
-    const h=heatColor(s.pct);
-    return '<div class="hc" style="background:'+h.bg+';color:'+h.fg+'">'+
-      '<div class="hn">'+s.name+'</div>'+
-      '<div class="hv">'+fmtPct(s.pct)+'</div>'+
-      '<div class="tip">'+s.name+'：'+fmtPct(s.pct)+'</div>'+
-    '</div>';
-  }).join('');
+  const box=document.getElementById('heatGrid');
+  if(!box) return;
+  const secs=(FF_DATA.heatSectors||[]).filter(s=>s&&typeof s.pct==='number'&&isFinite(s.pct));
+  const sub=document.getElementById('heatSub');
+  if(sub) sub.textContent='行业板块 · 共 '+secs.length+' 个 · 圆面积∝涨跌幅绝对值 · 红涨绿跌 · 悬停看详情';
+  if(!secs.length){ box.innerHTML='<div class="empty">暂无行业涨跌数据</div>'; return; }
+  const N=secs.length;
+  const W=920, H=N>48?640:(N>20?540:460), pad=14, gap=N>48?4:6;
+  const maxAbs=Math.max(...secs.map(s=>Math.abs(s.pct)),0.01);
+  const Rmin=13, Rmax=N>48?52:64;
+  const items=secs.map(s=>({name:s.name,pct:s.pct,r:Rmin+(Rmax-Rmin)*Math.sqrt(Math.abs(s.pct)/maxAbs)}));
+  items.sort((a,b)=>b.r-a.r||b.pct-a.pct);
+  const total=items.reduce((a,it)=>a+Math.PI*it.r*it.r,0), capArea=0.55*W*H;
+  if(total>capArea){ const k=Math.sqrt(capArea/total); items.forEach(it=>{it.r*=k;}); }
+  const pts=layoutBubbles(items,W,H,pad,gap);
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="行业涨跌圆圈图">';
+  for(const p of pts){
+    const c=bubbleColor(p.pct);
+    svg+='<g class="bub" data-name="'+escAttr(p.name)+'" data-pct="'+p.pct+'">'+
+      '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="'+c.fill+'"/>';
+    if(p.r>=17){
+      const fpct=Math.max(8.5,Math.min(14,p.r*0.26));
+      const fname=Math.max(9,Math.min(15,p.r*0.30));
+      if(p.r>=24){
+        const maxChars=Math.max(1,Math.floor((p.r*2*0.84)/fname));
+        let nm=p.name;
+        if(nm.length>maxChars&&maxChars>=2) nm=nm.slice(0,maxChars-1)+'…';
+        svg+='<text x="'+p.x.toFixed(1)+'" y="'+(p.y-fpct*0.35).toFixed(1)+'" text-anchor="middle" font-size="'+fname.toFixed(1)+'" font-weight="700" fill="'+c.fg+'">'+escAttr(nm)+'</text>'+
+             '<text x="'+p.x.toFixed(1)+'" y="'+(p.y+fpct*1.15).toFixed(1)+'" text-anchor="middle" font-size="'+fpct.toFixed(1)+'" font-weight="700" fill="'+c.fg+'">'+fmtPct(p.pct)+'</text>';
+      }else{
+        svg+='<text x="'+p.x.toFixed(1)+'" y="'+(p.y+fpct*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fpct.toFixed(1)+'" font-weight="700" fill="'+c.fg+'">'+fmtPct(p.pct)+'</text>';
+      }
+    }
+    svg+='</g>';
+  }
+  svg+='</svg><div class="bubble-tip" id="bubbleTip"></div>';
+  box.innerHTML=svg;
+  if(!box._tipBound){
+    box._tipBound=true;
+    box.addEventListener('mousemove',e=>{
+      const tip=document.getElementById('bubbleTip'); if(!tip) return;
+      const g=e.target&&e.target.closest?e.target.closest('.bub'):null;
+      if(!g){ tip.style.display='none'; return; }
+      tip.textContent=g.dataset.name+'：'+fmtPct(parseFloat(g.dataset.pct));
+      const r=box.getBoundingClientRect();
+      tip.style.display='block';
+      tip.style.left=Math.max(4,Math.min(r.width-tip.offsetWidth-8,e.clientX-r.left+12))+'px';
+      tip.style.top=Math.max(4,e.clientY-r.top-tip.offsetHeight-10)+'px';
+    });
+    box.addEventListener('mouseleave',()=>{const tip=document.getElementById('bubbleTip'); if(tip) tip.style.display='none';});
+  }
 }
 
 /* 模块三：主力资金净流入双向条形 */

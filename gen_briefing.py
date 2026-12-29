@@ -108,6 +108,13 @@ if ma60down:
     L.append(f"  3. MA60 向下（中长期趋势弱）被硬拒 {len(ma60down)} 只：{('、'.join(ma60down[:8]))}{' 等' if len(ma60down) > 8 else ''}。")
 L.append('  4. 本周交易笔数请自行在「风控看板」核对是否超 5 笔。')
 L.append('  5. 所有标的均为技术面筛选，板块强度多数偏弱，属题材轮动博弈，非长线价值仓。')
+try:
+    import delivery_calendar as _dc
+    _dl = _dc.to_md(_dc.evaluate(data_date))
+    if _dl:
+        L.append(_dl)
+except Exception as _e:
+    print('[delivery_calendar] 跳过:', _e)
 L.append('')
 L.append('## 四、完整评分明细')
 L.append('')
