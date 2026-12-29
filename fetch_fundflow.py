@@ -132,7 +132,7 @@ flat = sorted(sectors, key=lambda x: abs(x['pct']))[:1]
 if flat:
     t = flat[0]
     recs.append({'tag': '持有观察', 'cls': 'hold', 'title': '%s方向待明朗' % t['name'],
-                 'reason': '%s涨%s%%、主力净流入%s亿，多空均衡，建议持有观察。' % (t['name'], ('+' + str(t['pct'])), t['net'])})
+                 'reason': '%s涨跌幅%s%%、主力净额%s亿，多空均衡，建议持有观察。' % (t['name'], ('+' if t['pct'] >= 0 else '') + str(t['pct']), t['net'])})
 
 # ---------- 组装输出 ----------
 out = {
