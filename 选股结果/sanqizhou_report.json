@@ -1,241 +1,379 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "summary": {
-    "candidates": 83,
+    "candidates": 118,
     "total": 20,
     "resonance": 20,
     "partial": 0,
     "diverge": 0,
-    "marketPhase": "月线多头5% / 周线多头8% / 日线多头12%"
+    "marketPhase": "月线多头6% / 周线多头9% / 日线多头16%"
   },
   "analysis": {
-    "market": "月线多头占比仅 5%，中期仍偏空，绝大多数标的处于月线调整；周线多头仅 8%，周线仍在回调，中期整理未结束；日线多头仅 12%，短线疲弱，缺乏普遍交易机会。 候选股池 83 支（已收敛至 300 以内），优中选优筛选出 20 支达标标的，其中 20 支为月 / 周 / 日三周期共振（趋势最强），占候选池 24%，处于主升结构。",
+    "market": "月线多头占比仅 6%，中期仍偏空，绝大多数标的处于月线调整；周线多头仅 9%，周线仍在回调，中期整理未结束；日线多头仅 16%，短线疲弱，缺乏普遍交易机会。 候选股池 118 支（已收敛至 300 以内），优中选优筛选出 20 支达标标的，其中 20 支为月 / 周 / 日三周期共振（趋势最强），占候选池 17%，处于主升结构。",
     "keyPoints": [
-      "达标标的板块分布：创业板19支、科创板1支。",
+      "达标标的板块分布：创业板20支。",
       "三周期共振标的达 20 支，数量较多，说明多周期同向个股具备赚钱效应，可适度参与。"
     ],
     "strategy": "共振标的有限，以「精选 + 轻仓」为主，仅跟踪评分最高的 1–2 支，等待回踩确认后再介入。 所有标的均须严格执行单笔止损纪律（主板 2% 止损 / 6% 止盈、双创 ATR 动态止损），破位即离场。",
     "method": "选股逻辑：以双创（创业板 / 科创板）为样本，本地把日 K 重采样为周 / 月，用 MA 斜率 + 收盘价相对 MA 位置判定月 / 周 / 日三周期趋势（↑多 / ↓空 / →平）。筛选条件：日线转强（↑）且非「月空 & 周空」双长周期空头；综合评分（长周期权重更高 + 三周期齐多加分 + 近 5 日动量）降序排列。优中选优两层：① 先按评分取候选股池前 300 支（候选股池上限 300，避免市况好时膨胀）；② 再从候选池中精选评分最高的 20 支展示。入场价取最新收盘价，止损价取近 10 日低或 −5%，目标价 = 入场 + (入场 − 止损) × 3（3:1 风险回报）。",
     "risk": "⚠️ 本报告由程序基于历史 K 线自动生成，仅用于多周期共振策略研究参考，不构成任何实盘买卖建议。多周期共振可提升胜率但并非 100%，市场存在黑天鹅与流动性风险，请独立决策、自负盈亏。",
     "cycleCounts": {
-      "monthUp": "5",
-      "weekUp": "8",
-      "dayUp": "12"
+      "monthUp": "6",
+      "weekUp": "9",
+      "dayUp": "16"
     }
   },
   "stocks": [
     {
-      "name": "深信服",
-      "code": "300454",
+      "name": "精锻科技",
+      "code": "300258",
       "board": "cyb",
-      "subIndustry": "软件开发",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 95,
-      "entry": 167,
-      "stopLoss": 135.4,
-      "target": 261.8,
+      "entry": 13.75,
+      "stopLoss": 10.99,
+      "target": 22.03,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 17.9%"
+      ]
+    },
+    {
+      "name": "绿盟科技",
+      "code": "300369",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 17.79,
+      "stopLoss": 12.69,
+      "target": 33.09,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 14.4%"
+      ]
+    },
+    {
+      "name": "深信服",
+      "code": "300454",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 177.62,
+      "stopLoss": 136.51,
+      "target": 300.95,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线放量站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 9.2%"
+        "近5日涨幅 14.9%"
+      ]
+    },
+    {
+      "name": "田中精机",
+      "code": "300461",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 59.89,
+      "stopLoss": 43.36,
+      "target": 109.48,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 10.0%"
       ]
     },
     {
       "name": "恒锋工具",
       "code": "300488",
       "board": "cyb",
-      "subIndustry": "通用设备",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 95,
-      "entry": 52.6,
-      "stopLoss": 33.32,
-      "target": 110.44,
+      "entry": 54.1,
+      "stopLoss": 34.58,
+      "target": 112.66,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线放量站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 36.9%"
+        "近5日涨幅 29.7%"
       ]
     },
     {
       "name": "维宏股份",
       "code": "300508",
       "board": "cyb",
-      "subIndustry": "计算机设备",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 95,
-      "entry": 62.21,
-      "stopLoss": 42.01,
-      "target": 122.81,
+      "entry": 66.5,
+      "stopLoss": 47,
+      "target": 125,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 13.4%"
+        "近5日涨幅 18.0%"
+      ]
+    },
+    {
+      "name": "西菱动力",
+      "code": "300733",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 14.82,
+      "stopLoss": 13.44,
+      "target": 18.96,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线放量站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 6.9%"
+      ]
+    },
+    {
+      "name": "迪普科技",
+      "code": "300768",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 20.66,
+      "stopLoss": 14.96,
+      "target": 37.76,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线放量站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 20.3%"
       ]
     },
     {
       "name": "恒而达",
       "code": "300946",
       "board": "cyb",
-      "subIndustry": "通用设备",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 95,
-      "entry": 51.97,
-      "stopLoss": 36.15,
-      "target": 99.43,
+      "entry": 50.99,
+      "stopLoss": 36.66,
+      "target": 93.98,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线放量站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 18.1%"
-      ]
-    },
-    {
-      "name": "中捷精工",
-      "code": "301072",
-      "board": "cyb",
-      "subIndustry": "汽车零部件",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 95,
-      "entry": 42.55,
-      "stopLoss": 37,
-      "target": 59.2,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线放量站上MA20、短线转强",
-        "三周期共振，趋势最强",
-        "近5日涨幅 5.1%"
+        "近5日涨幅 10.7%"
       ]
     },
     {
       "name": "嘉戎技术",
       "code": "301148",
       "board": "cyb",
-      "subIndustry": "环境治理",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 95,
-      "entry": 60.09,
-      "stopLoss": 40,
-      "target": 120.36,
+      "entry": 62.99,
+      "stopLoss": 41,
+      "target": 128.96,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线放量站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 32.4%"
+        "近5日涨幅 19.3%"
       ]
     },
     {
-      "name": "网宿科技",
-      "code": "300017",
+      "name": "清研环境",
+      "code": "301288",
       "board": "cyb",
-      "subIndustry": "IT服务Ⅱ",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 21.1,
+      "stopLoss": 16.7,
+      "target": 34.3,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线放量站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 20.4%"
+      ]
+    },
+    {
+      "name": "星源卓镁",
+      "code": "301398",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 95,
+      "entry": 52.99,
+      "stopLoss": 41.62,
+      "target": 87.1,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 5.8%"
+      ]
+    },
+    {
+      "name": "海达股份",
+      "code": "300320",
+      "board": "cyb",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 94,
-      "entry": 19.45,
-      "stopLoss": 16.13,
-      "target": 29.41,
+      "entry": 10.14,
+      "stopLoss": 7.83,
+      "target": 17.07,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线放量站上MA20、短线转强",
         "三周期共振，趋势最强",
-        "近5日涨幅 4.7%"
+        "近5日涨幅 4.9%"
+      ]
+    },
+    {
+      "name": "中捷精工",
+      "code": "301072",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 93,
+      "entry": 45.2,
+      "stopLoss": 37,
+      "target": 69.8,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线放量站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 4.0%"
+      ]
+    },
+    {
+      "name": "百普赛斯",
+      "code": "301080",
+      "board": "cyb",
+      "month": "up",
+      "week": "up",
+      "day": "up",
+      "score": 93,
+      "entry": 91.5,
+      "stopLoss": 70.43,
+      "target": 154.71,
+      "reasons": [
+        "月线站上MA12、多头排列",
+        "周线MA20上行",
+        "日线站上MA20、短线转强",
+        "三周期共振，趋势最强",
+        "近5日涨幅 4.1%"
       ]
     },
     {
       "name": "亿联网络",
       "code": "300628",
       "board": "cyb",
-      "subIndustry": "通信设备",
       "month": "up",
       "week": "up",
       "day": "up",
-      "score": 93,
-      "entry": 46.58,
-      "stopLoss": 42.11,
-      "target": 59.99,
+      "score": 91,
+      "entry": 45.83,
+      "stopLoss": 43.01,
+      "target": 54.29,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线站上MA20、短线转强",
-        "三周期共振，趋势最强",
-        "近5日涨幅 4.0%"
+        "三周期共振，趋势最强"
       ]
     },
     {
       "name": "正海磁材",
       "code": "300224",
       "board": "cyb",
-      "subIndustry": "金属新材料",
       "month": "up",
       "week": "up",
       "day": "up",
-      "score": 92,
-      "entry": 15.24,
-      "stopLoss": 11.95,
-      "target": 25.11,
+      "score": 90,
+      "entry": 15.39,
+      "stopLoss": 12.65,
+      "target": 23.61,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线站上MA20、短线转强",
-        "三周期共振，趋势最强",
-        "近5日涨幅 3.2%"
+        "三周期共振，趋势最强"
       ]
     },
     {
-      "name": "蓝晓科技",
-      "code": "300487",
+      "name": "上海艾录",
+      "code": "301062",
       "board": "cyb",
-      "subIndustry": "塑料",
       "month": "up",
       "week": "up",
       "day": "up",
-      "score": 92,
-      "entry": 65.8,
-      "stopLoss": 61.38,
-      "target": 79.06,
+      "score": 90,
+      "entry": 8.15,
+      "stopLoss": 7.3,
+      "target": 10.7,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
         "日线站上MA20、短线转强",
-        "三周期共振，趋势最强",
-        "近5日涨幅 3.0%"
+        "三周期共振，趋势最强"
       ]
     },
     {
-      "name": "安克创新",
-      "code": "300866",
+      "name": "可孚医疗",
+      "code": "301087",
       "board": "cyb",
-      "subIndustry": "消费电子",
       "month": "up",
       "week": "up",
       "day": "up",
-      "score": 91,
-      "entry": 125,
-      "stopLoss": 118.75,
-      "target": 143.75,
+      "score": 90,
+      "entry": 52,
+      "stopLoss": 49.4,
+      "target": 59.8,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
@@ -247,166 +385,13 @@
       "name": "军信股份",
       "code": "301109",
       "board": "cyb",
-      "subIndustry": "环境治理",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 91,
-      "entry": 15.68,
-      "stopLoss": 14.9,
-      "target": 18.02,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "新产业",
-      "code": "300832",
-      "board": "cyb",
-      "subIndustry": "医疗器械",
       "month": "up",
       "week": "up",
       "day": "up",
       "score": 90,
-      "entry": 61.6,
-      "stopLoss": 58.3,
-      "target": 71.5,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "田中精机",
-      "code": "300461",
-      "board": "cyb",
-      "subIndustry": "自动化设备",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 89,
-      "entry": 55.99,
-      "stopLoss": 40.04,
-      "target": 103.84,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "中国通号",
-      "code": "688009",
-      "board": "kcb",
-      "subIndustry": "轨交设备Ⅱ",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 89,
-      "entry": 5.29,
-      "stopLoss": 5.03,
-      "target": 6.07,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "昆船智能",
-      "code": "301311",
-      "board": "cyb",
-      "subIndustry": "通用设备",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 88,
-      "entry": 20.02,
-      "stopLoss": 18.66,
-      "target": 24.1,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线放量站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "开尔新材",
-      "code": "300234",
-      "board": "cyb",
-      "subIndustry": "装修建材",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 87,
-      "entry": 11.86,
-      "stopLoss": 11.05,
-      "target": 14.29,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "绿盟科技",
-      "code": "300369",
-      "board": "cyb",
-      "subIndustry": "软件开发",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 87,
-      "entry": 15.61,
-      "stopLoss": 12.69,
-      "target": 24.37,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "九强生物",
-      "code": "300406",
-      "board": "cyb",
-      "subIndustry": "医疗器械",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 87,
-      "entry": 12.95,
-      "stopLoss": 12.3,
-      "target": 14.9,
-      "reasons": [
-        "月线站上MA12、多头排列",
-        "周线MA20上行",
-        "日线站上MA20、短线转强",
-        "三周期共振，趋势最强"
-      ]
-    },
-    {
-      "name": "华宝股份",
-      "code": "300741",
-      "board": "cyb",
-      "subIndustry": "化学制品",
-      "month": "up",
-      "week": "up",
-      "day": "up",
-      "score": 87,
-      "entry": 21.55,
-      "stopLoss": 20.45,
-      "target": 24.85,
+      "entry": 15.65,
+      "stopLoss": 14.87,
+      "target": 17.99,
       "reasons": [
         "月线站上MA12、多头排列",
         "周线MA20上行",
