@@ -63,8 +63,10 @@ for sec, _ in STYLE:
     except Exception as e:
         print('STYLE ERR', sec, e)
 
-# ---------- 申万/东财行业板块（涨跌幅 + 主力净流入/流入/流出）----------
+# ---------- 行业板块（涨跌幅 + 成交额 + 主力净流入/流入/流出）----------
+# 主源：东财行业板块 m:90 t:2（约 80 个，含细分）；备用源：腾讯一级行业 BK-HY-1（申万 31 个）
 sectors = []
+sector_source = '东方财富行业板块'
 try:
     d = json.loads(get('https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=80&po=1&np=1&fltt=2&invt=2&fs=m:90+t:2&fields=f12,f14,f3,f6,f62,f66,f72,f184'))
     for it in d.get('data', {}).get('diff', []):
@@ -84,6 +86,33 @@ try:
         })
 except Exception as e:
     print('SECTOR ERR', e)
+
+if not sectors:
+    # 东财被限流/不可达时的备用源：腾讯一级行业（申万一级 31 个）
+    # 字段：zdf=涨跌幅%；turnover=成交额(万元)；zljlr=主力净流入(万元)；zllr/zllc=主力流入/流出(万元)
+    try:
+        d = json.loads(get('https://proxy.finance.qq.com/cgi/cgi-bin/rank/pt/getRank'
+                           '?board_type=hy&sort_type=priceRatio&direct=down&offset=0&count=200'))
+        for it in d.get('data', {}).get('rank_list', []):
+            net = float(it.get('zljlr') or 0) / 1e4        # 万元 → 亿元
+            inflow = float(it.get('zllr') or 0) / 1e4
+            outflow = -abs(float(it.get('zllc') or 0) / 1e4)  # 前端约定：流入为正、流出为负，net=inflow+outflow
+            if inflow == 0 and outflow == 0:
+                inflow = max(net, 0)
+                outflow = min(net, 0)
+            sectors.append({
+                'name': it.get('name'),
+                'pct': round(float(it.get('zdf') or 0), 2),
+                'amt': round(float(it.get('turnover') or 0) / 1e4, 1),
+                'net': round(net, 1),
+                'inflow': round(inflow, 1),
+                'outflow': round(outflow, 1),
+            })
+        if sectors:
+            sector_source = '腾讯一级行业(备用源)'
+        print('SECTOR FALLBACK tx -> %d' % len(sectors))
+    except Exception as e:
+        print('SECTOR FALLBACK ERR', e)
 
 # ---------- 北向资金（沪股通 + 深股通当日净买入）----------
 northFlow = {'todayNet': None, 'shNet': None, 'szNet': None, 'history': [], 'note': ''}
@@ -137,7 +166,7 @@ if flat:
 # ---------- 组装输出 ----------
 out = {
     'updatedAt': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
-    'source': '腾讯行情(指数/风格) + 东方财富(行业主力净流入/北向)，盘后抓取',
+    'source': '腾讯行情(指数/风格) + %s(行业涨跌/成交额/主力净流入/北向)，盘后抓取' % sector_source,
     'indices': indices,
     'fundThread': fundThread,
     'heatSectors': [{'name': s['name'], 'pct': s['pct'], 'amt': s['amt']} for s in sectors],

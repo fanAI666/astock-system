@@ -1,7 +1,7 @@
 {
   "baseVersion": "1.0.0",
-  "version": "2.1.8",
-  "featurePoints": 118,
+  "version": "2.1.9",
+  "featurePoints": 119,
   "rule": "以 1.0.0 为基准；每新增 1 个功能点版本 +0.0.1；满 10 个点进 1（即 0.0.9 → 0.1.0，相对基准为 1.0.9 → 1.1.0）；满 10 个次版本进 1（1.9.0 → 2.0.0）。版本号 = 基准主版本 + 功能点数按 10 进 1 进位。",
   "history": [
     {
@@ -301,6 +301,12 @@
       "date": "2026-12-29",
       "points": 1,
       "desc": "每只股票新增 subIndustry(细分行业)字段: 东财 ulist.np f100 批量抓取(申万二级), 回填 import_final/chuang/sanqizhou/sequoia 四源 JSON 的 board 字段之后; 候选卡/历史行/双创卡/三周期卡在板块标签后显示细分行业标签; 新增 fetch_sub_industry.py(批量60只/批+缓存 map+失败兜底)"
+    },
+    {
+      "version": "2.1.9",
+      "date": "2026-12-30",
+      "points": 1,
+      "desc": "fetch_fundflow.py 行业数据新增腾讯一级行业(BK-HY-1, 申万31个)备用源: 东财被限流时自动兜底, 含涨跌幅/成交额(万元→亿元)/主力净流入(zljlr,zllr,zllc); 圆圈图空数据提示补充说明"
     }
   ]
 }

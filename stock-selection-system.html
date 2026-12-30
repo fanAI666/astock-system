@@ -2315,6 +2315,7 @@ function renderWrChart(m, cBy){
 }
 /* ============ 版本更新日志 ============ */
 const VERSION_HISTORY = [
+  {v:"2.1.9",d:"2026-12-30",desc:"修复行业圆圈图不出图：12-29 起东财 push2 接口对本机限流（RemoteDisconnected）导致 fundflow.json 的 heatSectors/fundFlow/recommendations 为空。fetch_fundflow.py 新增备用源——东财为空时自动切腾讯一级行业接口（BK-HY-1，申万 31 个，含涨跌幅/成交额/主力净流入），source 字段标注实际来源；圆圈图空数据提示补充原因与重试指引。"},
   {v:"2.1.8",d:"2026-12-29",desc:"每只股票新增「细分行业」字段 subIndustry（东财 ulist.np f100，申万二级，如 中药Ⅱ/半导体/电池），紧跟 board 字段之后：回填 import_final.json(197只)/chuang_signals.json(60只)/sanqizhou_report.json(20只)/sequoia_signals.json(329只) 全量覆盖；页面候选卡、选股历史行、双创信号卡、三周期信号卡均在「板块」标签后展示细分行业标签（暗色主题适配）；新增 fetch_sub_industry.py（60只/批批量抓取 + 本地缓存 sub_industry_map.json + 重试拆批兜底），15:40 盘后自动化新增步骤 6.5 自动回填。"},
   {v:"2.1.7",d:"2026-12-29",desc:"资金动态接入盘中实时刷新：① 交易时段（9:25-11:30/13:00-15:00）每 60 秒直连腾讯/东财公开接口（JSONP，无后端）刷新全部模块——指数价/涨跌幅/成交额、80 行业涨跌幅+成交额+主力净流入、风格因子（国证四指数实时分值）、资金主线文案与行业配置研判（口径同 fetch_fundflow.py）；② 非交易时段回落展示最近快照，午休/收盘后仍可拉当日最新报价；③ 标题栏新增「↻ 刷新」手动按钮，状态标注区分「🔴 实时 / 今日报价 / 盘后快照」。"},
   {v:"2.1.6",d:"2026-12-29",desc:"一级行业涨跌圆圈图升级：① 左右分列——左侧红色（上涨）、右侧绿色（下跌），列宽按组内圆面积占比分配（30%~70%），两组共用同一缩放比例保证圆大小可比；② 圆内新增成交额（亿元，来源东财 f6），大圆三行「行业名/涨跌幅/成交额」、中圆两行「涨跌幅/成交额」、小圆仅涨跌幅；③ 悬停浮层补成交额；④ fetch_fundflow.py 增加成交额采集并写入 heatSectors[].amt。"},
@@ -2626,7 +2627,7 @@ function renderHeatGrid(){
   const secs=(FF_DATA.heatSectors||[]).filter(s=>s&&typeof s.pct==='number'&&isFinite(s.pct));
   const sub=document.getElementById('heatSub');
   if(sub) sub.textContent='行业板块 · 共 '+secs.length+' 个 · 左红(涨) 右绿(跌) · 圆面积∝|涨跌幅| · 悬停看详情';
-  if(!secs.length){ box.innerHTML='<div class="empty">暂无行业涨跌数据</div>'; return; }
+  if(!secs.length){ box.innerHTML='<div class="empty">暂无行业涨跌数据（数据源暂不可用，盘后自动重试；盘中可点标题右侧「↻ 刷新」）</div>'; return; }
   const N=secs.length;
   const W=1000, H=N>48?760:(N>20?620:520), pad=14, gap=N>48?4:6, topBand=26, colGap=24;
   const maxAbs=Math.max(...secs.map(s=>Math.abs(s.pct)),0.01);
